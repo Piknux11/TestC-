@@ -1,11 +1,14 @@
 #include <iostream>
 #include <print>
+#include <random>
 
 const int suma(const int a, const int b) {
     return a + b;
 }
 
 const int mult(const int a, const int b);
+
+const int randomNumber();
 
 int main(void) {
 
@@ -25,9 +28,19 @@ int main(void) {
 
     std::println("Operation's answer is: {}", ptr_func(num1, num2));
 
+    std::println("Numero generado: {}", randomNumber());
+
     return EXIT_SUCCESS;
 }
 
 const int mult(const int a, const int b) {
     return a * b;
+}
+
+const int randomNumber() {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> distrib(1, 6);
+
+    return distrib(gen);
 }
