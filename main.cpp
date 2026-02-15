@@ -5,10 +5,13 @@ const int suma(const int a, const int b) {
     return a + b;
 }
 
+const int mult(const int a, const int b);
 
 int main(void) {
 
     int num1{0} , num2{0};
+
+    const int (*ptr_func)(const int, const int) = nullptr;
 
     std::println("You should type two number to do an aritmetic operation: ");
     std::println("Number 1: ");
@@ -18,7 +21,13 @@ int main(void) {
 
     std::println("\n");
 
-    std::println("Operation's answer is: {}", suma(num1, num2));
+    ptr_func = &mult;
+
+    std::println("Operation's answer is: {}", ptr_func(num1, num2));
 
     return EXIT_SUCCESS;
+}
+
+const int mult(const int a, const int b) {
+    return a * b;
 }
